@@ -238,6 +238,7 @@ if (blocksSection) {
 
     async function loadBlocks() {
         blocksSection.hidden = false;
+        if (location.hash === '#blocked-users') blocksSection.scrollIntoView();
         list.textContent = 'Завантажуємо…';
         error.textContent = '';
         try {

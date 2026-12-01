@@ -53,14 +53,6 @@ a:hover { color: var(--accent-hover); }
     text-decoration: none;
 }
 .brand span { color: var(--accent); }
-.site-header nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: var(--space-xs) var(--space-md);
-    min-width: 0;
-}
-.site-header nav a { white-space: nowrap; }
 
 .page {
     display: grid;
@@ -229,8 +221,6 @@ dd { margin: var(--space-xs) 0 0; font-weight: 650; overflow-wrap: anywhere; }
 
 @media (max-width: 34rem) {
     .roommate-grid { grid-template-columns: minmax(0, 1fr); }
-    .site-header { flex-wrap: wrap; }
-    .site-header nav { flex-basis: 100%; justify-content: flex-start; }
 }
 
 .housing-gallery {
@@ -347,4 +337,60 @@ dd { margin: var(--space-xs) 0 0; font-weight: 650; overflow-wrap: anywhere; }
 
 @media (max-width: 42rem) {
     .chat-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+.site-header { min-height: 5rem; position: relative; }
+#site-main-menu { display: flex; flex: 1; justify-content: flex-end; gap: var(--space-xs); }
+.site-nav-control {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: var(--space-xs) var(--space-sm);
+    min-height: 2.5rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: .875rem;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.site-nav-control svg { flex: none; }
+.site-nav-control:hover, .site-nav-control[aria-current] {
+    color: var(--accent);
+    background: var(--accent-light);
+}
+.site-nav-toggle { display: none; }
+.site-profile { position: relative; margin-inline-start: auto; }
+.site-profile-menu {
+    position: absolute;
+    z-index: 4;
+    inset-inline-end: 0;
+    top: calc(100% + var(--space-xs));
+    display: grid;
+    min-width: 14rem;
+    padding: var(--space-xs);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+.site-nav-error { margin: 0; }
+#blocked-users { scroll-margin-top: var(--space-md); }
+
+@media (max-width: 64rem) {
+    .site-header { gap: var(--space-xs); flex-wrap: wrap; }
+    .site-nav-toggle { display: inline-flex; margin-inline-start: auto; }
+    .site-nav-toggle:not([hidden]) ~ .site-profile { margin-inline-start: 0; }
+    #site-main-menu {
+        display: none;
+        order: 1;
+        flex-basis: 100%;
+        flex-direction: column;
+        padding-block: var(--space-xs);
+    }
+    #site-main-menu.is-open { display: flex; }
+    .site-nav-error { flex-basis: 100%; order: 1; }
 }

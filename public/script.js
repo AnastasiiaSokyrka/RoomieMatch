@@ -115,14 +115,12 @@ if (account) {
     const email = document.querySelector('#account-email');
     const status = document.querySelector('#account-status');
     const errorArea = document.querySelector('#account-error');
-    const logout = document.querySelector('#logout');
     const retry = document.querySelector('#retry');
 
     async function checkSession() {
         account.querySelector('[data-profile-summary]').hidden = true;
         details.hidden = true;
         email.textContent = '';
-        logout.hidden = true;
         retry.hidden = true;
         errorArea.textContent = '';
         status.textContent = 'Перевіряємо сесію…';
@@ -131,7 +129,6 @@ if (account) {
             const user = await authRequest('me');
             email.textContent = user.email;
             details.hidden = false;
-            logout.hidden = false;
             account.dispatchEvent(new Event('account-ready'));
         } catch (error) {
             if (error.status === 401) {
@@ -146,24 +143,5 @@ if (account) {
     }
 
     retry.addEventListener('click', checkSession);
-    logout.addEventListener('click', async () => {
-        logout.disabled = true;
-        logout.textContent = 'Виходимо…';
-        errorArea.textContent = '';
-
-        try {
-            await authRequest('logout', 'POST');
-            account.querySelector('[data-profile-summary]').hidden = true;
-            details.hidden = true;
-            email.textContent = '';
-            location.replace('/login.html');
-        } catch (error) {
-            errorArea.textContent = error.message;
-            logout.disabled = false;
-            logout.textContent = 'Вийти';
-            logout.focus();
-        }
-    });
-
     window.addEventListener('pageshow', checkSession);
 }
