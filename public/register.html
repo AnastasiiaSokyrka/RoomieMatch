@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Реєстрація — RoomieMatch</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="RoomieMatch — головна">RoomieMatch<span aria-hidden="true">.</span></a>
+        <nav aria-label="Обліковий запис">
+            <a href="/">Головна</a>
+        </nav>
+    </header>
+    <main class="page">
+        <section class="card" aria-labelledby="page-title">
+            <h1 id="page-title">Реєстрація</h1>
+            <form data-auth="register" method="post" novalidate>
+                <div class="field">
+                    <label for="email">Електронна пошта</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                    <label for="password">Пароль</label>
+                    <div class="password-field">
+                        <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-hint" required>
+                        <button class="password-toggle" type="button" data-password-toggle="password" aria-controls="password" aria-label="Показати пароль">Показати</button>
+                    </div>
+                    <small id="password-hint">Від 12 до 128 символів.</small>
+                </div>
+                <div class="field">
+                    <label for="confirmation">Підтвердження пароля</label>
+                    <div class="password-field">
+                        <input id="confirmation" name="confirmation" type="password" autocomplete="new-password" required>
+                        <button class="password-toggle" type="button" data-password-toggle="confirmation" aria-controls="confirmation" aria-label="Показати підтвердження пароля">Показати</button>
+                    </div>
+                </div>
+                <label class="checkbox">
+                    <input name="ageConfirmed" type="checkbox" required>
+                    <span>Підтверджую, що мені виповнилося 18 років</span>
+                </label>
+                <p id="form-error" class="error" role="alert"></p>
+                <button class="button submit" type="submit">Зареєструватися</button>
+            </form>
+            <p class="card-footer">Уже маєш обліковий запис? <a href="/login.html">Увійти</a>.</p>
+        </section>
+    </main>
+</body>
+</html>

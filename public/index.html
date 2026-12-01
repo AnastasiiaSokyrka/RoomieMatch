@@ -2,40 +2,26 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>RoomieMatch — Знайди свого співмешканця</title>
-
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Головна — RoomieMatch</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-
-    <header>
-        <h1>🏠 RoomieMatch</h1>
-        <nav>
-            <a href="#home">Головна</a>
-            <a href="#about">Про нас</a>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="RoomieMatch — головна">RoomieMatch<span aria-hidden="true">.</span></a>
+        <nav aria-label="Обліковий запис">
+            <a href="/account.html">Особистий кабінет</a>
         </nav>
     </header>
-
-    <main id="home">
-        <h2>Знайди свого ідеального співмешканця</h2>
-
-        <p>
-            RoomieMatch допоможе знайти людину,
-            з якою буде комфортно жити разом.
-        </p>
-
-        <button id="startButton">Почати пошук</button>
-
-        <p id="message"></p>
+    <main class="page">
+        <section class="card hero" aria-labelledby="page-title">
+            <h1 id="page-title">Знайди свого співмешканця</h1>
+            <p>RoomieMatch допоможе знайти людину, з якою буде комфортно жити разом.</p>
+            <div class="actions">
+                <a class="button" href="/register.html">Створити обліковий запис</a>
+                <a class="button button--outline" href="/login.html">Увійти</a>
+            </div>
+        </section>
     </main>
-
-    <section id="about">
-        <h2>Як це працює?</h2>
-        <p>Заповни анкету, знайди сумісних людей та почни спілкування!</p>
-    </section>
-
 </body>
 </html>

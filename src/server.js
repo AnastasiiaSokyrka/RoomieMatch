@@ -1,13 +1,32 @@
 
 const express = require('express');
 const path = require('path');
+const session = require('express-session');
 const pool = require('./db.cjs');
+const createAuthRouter = require('./routes/auth');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Обробка JSON-запитів
-app.use(express.json());
+app.use(express.json({ limit: '16kb' }));
+
+const sessionSecret = process.env.SESSION_SECRET;
+if (!sessionSecret?.trim()) {
+    throw new Error('Встановіть змінну середовища SESSION_SECRET для запуску сервера.');
+}
+
+const cookieName = 'roomiematch.sid';
+const cookieOptions = { httpOnly: true, sameSite: 'lax', secure: false, path: '/' };
+
+app.use('/api', session({
+    name: cookieName,
+    secret: sessionSecret,
+    resave: false,
+    saveUninitialized: false,
+    cookie: { ...cookieOptions, maxAge: 2 * 60 * 60 * 1000 }
+}));
+app.use('/api/auth', createAuthRouter({ port: PORT, cookieName, cookieOptions }));
 
 // Підключення файлів інтерфейсу
 app.use(express.static(path.join(__dirname, '..', 'public')));
@@ -35,6 +54,23 @@ app.get('/api/health', async (req, res) => {
 // Обробка помилок неактивних з'єднань із БД
 pool.on('error', (error) => {
     console.error('Помилка PostgreSQL:', error.message);
+});
+
+app.use('/api', (error, req, res, next) => {
+    if (res.headersSent) return next(error);
+
+    if (error.type === 'entity.parse.failed') {
+        return res.status(400).json({ error: 'Некоректний формат JSON.' });
+    }
+    if (error.type === 'entity.too.large') {
+        return res.status(413).json({ error: 'Тіло запиту завелике.' });
+    }
+    if (error.status === 415) {
+        return res.status(415).json({ error: 'Формат тіла запиту не підтримується.' });
+    }
+
+    console.error('Помилка API:', error.code ?? error.name);
+    res.status(500).json({ error: 'Сталася помилка сервера. Спробуйте пізніше.' });
 });
 
 // Запуск сервера

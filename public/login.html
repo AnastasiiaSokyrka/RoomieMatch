@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вхід — RoomieMatch</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="RoomieMatch — головна">RoomieMatch<span aria-hidden="true">.</span></a>
+        <nav aria-label="Обліковий запис">
+            <a href="/">Головна</a>
+        </nav>
+    </header>
+    <main class="page">
+        <section class="card" aria-labelledby="page-title">
+            <h1 id="page-title">Вхід до облікового запису</h1>
+            <form data-auth="login" method="post" novalidate>
+                <div class="field">
+                    <label for="email">Електронна пошта</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                    <label for="password">Пароль</label>
+                    <div class="password-field">
+                        <input id="password" name="password" type="password" autocomplete="current-password" required>
+                        <button class="password-toggle" type="button" data-password-toggle="password" aria-controls="password" aria-label="Показати пароль">Показати</button>
+                    </div>
+                </div>
+                <p id="form-error" class="error" role="alert"></p>
+                <button class="button submit" type="submit">Увійти</button>
+            </form>
+            <p class="card-footer">Ще не маєш облікового запису? <a href="/register.html">Зареєструватися</a>.</p>
+        </section>
+    </main>
+</body>
+</html>
