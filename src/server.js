@@ -13,6 +13,7 @@ const createFavoritesRouter = require('./routes/favorites');
 const createRequestsRouter = require('./routes/requests');
 const createChatsRouter = require('./routes/chats');
 const createBlocksRouter = require('./routes/blocks');
+const navigationCountsRouter = require('./routes/navigation-counts');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -46,6 +47,7 @@ app.use('/api/favorites', createFavoritesRouter(PORT));
 app.use('/api/requests', createRequestsRouter(PORT));
 app.use('/api/chats', createChatsRouter(PORT));
 app.use('/api/blocks', createBlocksRouter(PORT));
+app.use('/api/navigation-counts', navigationCountsRouter);
 
 // Підключення файлів інтерфейсу
 app.use(express.static(path.join(__dirname, '..', 'public')));

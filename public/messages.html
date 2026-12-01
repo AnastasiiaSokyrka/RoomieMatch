@@ -20,18 +20,24 @@
             <p id="chat-status" role="status">Завантажуємо…</p>
             <p id="chat-error" class="error" role="alert"></p>
             <div class="chat-layout">
-                <nav id="chat-list" aria-label="Чати"></nav>
+                <aside class="chat-sidebar" aria-labelledby="chat-list-title">
+                    <h2 id="chat-list-title">Чати</h2>
+                    <nav id="chat-list" aria-label="Список чатів"></nav>
+                </aside>
                 <section id="active-chat" hidden aria-labelledby="chat-title">
                     <header class="chat-heading">
-                        <h2 id="chat-title"></h2>
+                        <div class="chat-person">
+                            <div id="chat-peer-avatar"></div>
+                            <h2 id="chat-title"></h2>
+                        </div>
                         <div id="chat-block-action"></div>
                     </header>
-                    <p id="chat-restriction" class="muted" role="status" hidden>Через особисте блокування чат доступний лише для читання.</p>
+                    <p id="chat-restriction" class="chat-restriction" role="status" hidden>Через особисте блокування чат доступний лише для читання.</p>
                     <div id="chat-history" tabindex="0" role="region" aria-label="Історія повідомлень"></div>
                     <form id="chat-compose" method="post" hidden>
                         <div class="field">
                             <label id="chat-draft-label" for="chat-draft">Повідомлення</label>
-                            <textarea id="chat-draft" rows="3" required></textarea>
+                            <textarea id="chat-draft" rows="2" placeholder="Напиши повідомлення…" required></textarea>
                         </div>
                         <div class="actions">
                             <button id="chat-submit" class="button" type="submit">Надіслати</button>

@@ -99,6 +99,7 @@ function requestForm(kind, id) {
         error.textContent = '';
         try {
             await apiRequest(requestsApi + '/' + kind + '/' + id, 'POST', { message: message.value });
+            window.dispatchEvent(new Event('navigation-counts-changed'));
             form.hidden = true;
             status.append('Запит надіслано. ');
             const link = interactionNode('a', 'Перейти до запитів');
@@ -174,6 +175,7 @@ if (interactionsPage) {
                     for (const control of controls) control.disabled = true;
                     try {
                         await apiRequest(requestsApi + '/' + row.kind + '/' + row.id + '/status', 'PUT', { status });
+                        window.dispatchEvent(new Event('navigation-counts-changed'));
                         await loadInteractions();
                     } finally {
                         for (const control of controls) control.disabled = false;
@@ -226,6 +228,7 @@ function blockControl(id, blockedByMe, afterChange) {
     panel.append(interactionButton(label, async () => {
         if (!blockedByMe && !window.confirm('Заблокувати користувача? Ви не бачитимете профілі й оголошення одне одного. Взаємні запити в очікуванні й записи в обраному буде прибрано, а чат залишиться лише для читання.')) return;
         await apiRequest('/api/blocks/' + encodeURIComponent(id), blockedByMe ? 'DELETE' : 'PUT');
+        window.dispatchEvent(new Event('navigation-counts-changed'));
         await afterChange();
     }, error), error);
     return panel;

@@ -85,6 +85,7 @@ function renderListingCard(listing, own, refresh) {
             housingError.textContent = '';
             try {
                 await apiRequest(housingBase + '/mine/' + listing.id + '/status', 'PUT', { status });
+                window.dispatchEvent(new Event('navigation-counts-changed'));
                 await refresh();
             } catch (error) {
                 showHousingError(housingError, error);
@@ -234,6 +235,7 @@ if (mode === 'editor') {
                 throw new Error('Спочатку збережи зміни в полях оголошення.');
             }
             ({ listing } = await apiRequest(endpoint('/status'), 'PUT', { status }));
+            window.dispatchEvent(new Event('navigation-counts-changed'));
             renderEditor();
             return 'Статус оновлено.';
         }));

@@ -23,9 +23,34 @@ let chatSignature = '';
 let listSignature = '';
 let actionSignature = '';
 let currentChat = null;
+let avatarSignature = '';
+const shortTime = new Intl.DateTimeFormat('uk-UA', { hour: '2-digit', minute: '2-digit' });
+const shortDate = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'short' });
 
 function chatPath(suffix = '') {
     return chatBase + '/' + encodeURIComponent(chatId) + suffix;
+}
+
+function chatAvatar(chat) {
+    const initial = Array.from(chat.display_name.trim())[0]?.toLocaleUpperCase('uk') ?? '•';
+    const placeholder = interactionNode('span', initial, 'chat-avatar');
+    placeholder.setAttribute('aria-hidden', 'true');
+    if (!chat.photo_url) return placeholder;
+    const image = interactionNode('img', undefined, 'chat-avatar');
+    image.alt = '';
+    image.addEventListener('error', () => image.replaceWith(placeholder), { once: true });
+    image.src = chat.photo_url;
+    return image;
+}
+
+function chatTime(value, compact = false) {
+    const date = new Date(value);
+    const full = timeFormat.format(date);
+    const today = new Date().toDateString() === date.toDateString();
+    const time = interactionNode('time', compact ? (today ? shortTime : shortDate).format(date) : full);
+    time.dateTime = value;
+    time.title = full;
+    return time;
 }
 
 function renderChats(chats) {
@@ -33,31 +58,31 @@ function renderChats(chats) {
     if (signature === listSignature) return;
     listSignature = signature;
     chatList.replaceChildren();
-    if (!chats.length) chatList.append(interactionNode('p', 'Чат з’явиться після прийняття запиту.'));
+    if (!chats.length) chatList.append(interactionNode('p', 'Чат з’явиться після прийняття запиту.', 'muted'));
     for (const chat of chats) {
         const link = interactionNode('a', undefined, 'chat-link');
         link.href = '/messages.html?id=' + encodeURIComponent(chat.id);
         if (chat.id === chatId) link.setAttribute('aria-current', 'page');
-        const placeholder = interactionNode('span', '◉', 'chat-avatar');
-        placeholder.setAttribute('aria-hidden', 'true');
-        if (chat.photo_url) {
-            const image = interactionNode('img', undefined, 'chat-avatar');
-            image.alt = '';
-            image.addEventListener('error', () => image.replaceWith(placeholder), { once: true });
-            image.src = chat.photo_url;
-            link.append(image);
-        } else link.append(placeholder);
         const text = interactionNode('span', undefined, 'chat-list-text');
-        text.append(interactionNode('strong', chat.display_name));
+        const nameRow = interactionNode('span', undefined, 'chat-list-row');
+        nameRow.append(interactionNode('strong', chat.display_name, 'chat-preview'));
+        if (chat.last_message_at) nameRow.append(chatTime(chat.last_message_at, true));
+
+        const summaryRow = interactionNode('span', undefined, 'chat-list-row');
         const preview = chat.last_message_deleted_at ? 'Повідомлення видалено' : chat.last_message ?? 'Повідомлень ще немає';
-        text.append(interactionNode('span', preview, 'chat-preview'));
-        if (chat.last_message_at) text.append(interactionNode('small', timeFormat.format(new Date(chat.last_message_at))));
+        summaryRow.append(interactionNode('span', preview, 'chat-preview'));
+        if (chat.unread) {
+            const badge = interactionNode('span', chat.unread > 99 ? '99+' : String(chat.unread), 'chat-unread');
+            badge.append(interactionNode('span', ' непрочитаних повідомлень', 'sr-only'));
+            summaryRow.append(badge);
+        }
+        text.append(nameRow, summaryRow);
         if (chat.blocked) text.append(interactionNode('small', 'Лише читання'));
-        if (chat.unread) text.append(interactionNode('strong', 'Непрочитаних: ' + chat.unread));
-        link.append(text);
+        link.append(chatAvatar(chat), text);
         chatList.append(link);
     }
 }
+
 
 function resetCompose() {
     editId = null;
@@ -71,6 +96,11 @@ function renderChat(chat, messages) {
     activeChat.hidden = false;
     currentChat = chat;
     chatTitle.textContent = chat.display_name;
+    const avatar = JSON.stringify([chat.display_name, chat.photo_url]);
+    if (avatar !== avatarSignature) {
+        avatarSignature = avatar;
+        document.querySelector('#chat-peer-avatar').replaceChildren(chatAvatar(chat));
+    }
     chatRestriction.hidden = !chat.blocked;
     compose.hidden = chat.blocked;
     const actions = JSON.stringify([chat.peer_id, chat.blocked_by_me]);
@@ -92,13 +122,18 @@ function renderChat(chat, messages) {
     for (const message of messages) {
         const article = interactionNode('article', undefined, message.own ? 'chat-message chat-message-own' : 'chat-message');
         if (!message.own && !message.deleted_at && !message.read_at) article.dataset.unreadId = message.id;
+        if (message.deleted_at) article.classList.add('chat-message-deleted');
         article.append(interactionNode('p', message.deleted_at ? 'Повідомлення видалено' : message.content, 'roommate-bio'));
-        const meta = [timeFormat.format(new Date(message.created_at))];
+        const footer = interactionNode('div', undefined, 'chat-message-footer');
+        const stamp = interactionNode('small');
+        stamp.append(chatTime(message.created_at));
+        const meta = [];
         if (!message.deleted_at && message.edited_at) meta.push('відредаговано');
         if (message.own && !message.deleted_at) meta.push(message.read_at ? 'прочитано' : 'надіслано');
-        article.append(interactionNode('small', meta.join(' · ')));
+        if (meta.length) stamp.append(' · ' + meta.join(' · '));
+        footer.append(stamp);
         if (message.own && !message.deleted_at && !chat.blocked) {
-            const actions = interactionNode('div', undefined, 'actions');
+            const actions = interactionNode('div', undefined, 'chat-message-actions');
             actions.append(interactionButton('Редагувати', () => {
                 editId = message.id;
                 draft.value = message.content;
@@ -106,15 +141,16 @@ function renderChat(chat, messages) {
                 send.textContent = 'Зберегти';
                 cancelEdit.hidden = false;
                 draft.focus();
-            }, chatError), interactionButton('Видалити', async () => {
+            }, chatError, 'chat-action'), interactionButton('Видалити', async () => {
                 if (!window.confirm('Видалити повідомлення?')) return;
                 await mutateChat(async () => {
                     await apiRequest(chatPath('/messages/' + message.id), 'DELETE');
                     if (editId === message.id) resetCompose();
                 });
-            }, chatError));
-            article.append(actions);
+            }, chatError, 'chat-action'));
+            footer.append(actions);
         }
+        article.append(footer);
         historyPanel.append(article);
     }
     historyPanel.scrollTop = firstRender || nearBottom ? historyPanel.scrollHeight : top;
@@ -131,7 +167,8 @@ async function markVisibleMessages() {
     }).map(article => article.dataset.unreadId).slice(0, 250);
     if (!ids.length) return;
     try {
-        await apiRequest(chatPath('/read'), 'PUT', { message_ids: ids });
+        const { read } = await apiRequest(chatPath('/read'), 'PUT', { message_ids: ids });
+        if (read.length) window.dispatchEvent(new Event('navigation-counts-changed'));
     } catch (error) {
         if (error.status !== 403) throw error;
     }
@@ -200,6 +237,7 @@ async function mutateChat(work) {
     let failure;
     try {
         await work();
+        window.dispatchEvent(new Event('navigation-counts-changed'));
     } catch (error) {
         failure = error;
     } finally {
@@ -240,6 +278,7 @@ window.addEventListener('pagehide', () => {
     listSignature = '';
     chatSignature = '';
     actionSignature = '';
+    avatarSignature = '';
     resetCompose();
 });
 document.addEventListener('visibilitychange', () => {

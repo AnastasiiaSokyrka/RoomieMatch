@@ -120,7 +120,51 @@
         }
     }
 
+    const badges = new Map();
+    let countsTimer;
+    let countsActive = false;
+    let countsLoading = false;
+    let countsDirty = false;
+
+    function updateCountBadge(key, value) {
+        const badge = badges.get(key);
+        if (!badge) return;
+        badge.hidden = value <= 0;
+        badge.querySelector('[aria-hidden]').textContent = value > 99 ? '99+' : String(value);
+        badge.querySelector('.sr-only').textContent = key === 'requests'
+            ? 'Вхідних запитів в очікуванні: ' + value
+            : 'Непрочитаних повідомлень: ' + value;
+    }
+
+    async function refreshNavigationCounts() {
+        clearTimeout(countsTimer);
+        if (!countsActive || document.hidden) return;
+        if (countsLoading) {
+            countsDirty = true;
+            return;
+        }
+        countsLoading = true;
+        countsDirty = false;
+        const id = generation;
+        try {
+            const { requests, chats } = await apiRequest('/api/navigation-counts');
+            if (id !== generation) return;
+            updateCountBadge('requests', requests);
+            updateCountBadge('chats', chats);
+        } catch (error) {
+            if (error.status === 401 && id === generation) render(false);
+        } finally {
+            countsLoading = false;
+            if (countsActive && !document.hidden) {
+                countsTimer = setTimeout(refreshNavigationCounts, countsDirty ? 0 : 30000);
+            }
+        }
+    }
+
     function render(signedIn) {
+        clearTimeout(countsTimer);
+        countsActive = signedIn;
+        badges.clear();
         nav.replaceChildren();
         profileMenu.replaceChildren();
         for (const [url, label, symbol, children] of signedIn ? mainLinks : guestLinks) {
@@ -128,6 +172,18 @@
             link.href = url;
             if (path === url) link.setAttribute('aria-current', 'page');
             else if (children?.includes(path)) link.setAttribute('aria-current', 'location');
+            if (signedIn && (symbol === 'requests' || symbol === 'chat')) {
+                const badge = document.createElement('span');
+                const visual = document.createElement('span');
+                const accessible = document.createElement('span');
+                badge.className = 'site-count-badge';
+                badge.hidden = true;
+                visual.setAttribute('aria-hidden', 'true');
+                accessible.className = 'sr-only';
+                badge.append(visual, accessible);
+                link.append(badge);
+                badges.set(symbol === 'chat' ? 'chats' : 'requests', badge);
+            }
             nav.append(link);
         }
 
@@ -162,10 +218,13 @@
         nav.hidden = false;
         mobile.hidden = false;
         profile.hidden = !signedIn;
+        if (signedIn) refreshNavigationCounts();
     }
 
     let generation = 0;
     function clearMenu() {
+        clearTimeout(countsTimer);
+        countsActive = false;
         nav.hidden = true;
         mobile.hidden = true;
         profile.hidden = true;
@@ -192,6 +251,8 @@
         }
     }
 
+    window.addEventListener('navigation-counts-changed', refreshNavigationCounts);
+    document.addEventListener('visibilitychange', refreshNavigationCounts);
     retry.addEventListener('click', checkNavigationSession);
     window.addEventListener('hashchange', updateProfileCurrent);
     window.addEventListener('pageshow', checkNavigationSession);
