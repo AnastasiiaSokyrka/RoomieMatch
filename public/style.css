@@ -53,7 +53,14 @@ a:hover { color: var(--accent-hover); }
     text-decoration: none;
 }
 .brand span { color: var(--accent); }
-nav { text-align: right; }
+.site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-xs) var(--space-md);
+    min-width: 0;
+}
+.site-header nav a { white-space: nowrap; }
 
 .page {
     display: grid;
@@ -196,7 +203,6 @@ dd { margin: var(--space-xs) 0 0; font-weight: 650; overflow-wrap: anywhere; }
     .questionnaire-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-.site-header nav a + a { margin-inline-start: var(--space-sm); }
 .roommate-results {
     width: min(100%, 67rem);
     margin-top: var(--space-lg);
@@ -223,7 +229,8 @@ dd { margin: var(--space-xs) 0 0; font-weight: 650; overflow-wrap: anywhere; }
 
 @media (max-width: 34rem) {
     .roommate-grid { grid-template-columns: minmax(0, 1fr); }
-    .site-header nav a { display: block; margin-inline: 0; }
+    .site-header { flex-wrap: wrap; }
+    .site-header nav { flex-basis: 100%; justify-content: flex-start; }
 }
 
 .housing-gallery {
@@ -250,3 +257,22 @@ dd { margin: var(--space-xs) 0 0; font-weight: 650; overflow-wrap: anywhere; }
 #housing-status:empty, #housing-edit-notice:empty { margin: 0; }
 #housing-form textarea { resize: vertical; }
 [data-housing] h1 { overflow-wrap: anywhere; }
+
+.home-session, .home-member { width: min(100%, 48rem); }
+.home-page { row-gap: var(--space-md); }
+.home-session p { margin: 0; }
+.home-session button { margin-top: var(--space-sm); }
+.home-member h1 { overflow-wrap: anywhere; }
+.home-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+.home-options section {
+    padding: var(--space-md);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--accent-light);
+}
+.home-options h2 { margin: 0 0 var(--space-sm); font-size: 1.2rem; }

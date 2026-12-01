@@ -5,23 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Головна — RoomieMatch</title>
     <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+    <script src="/home.js" defer></script>
 </head>
 <body>
     <header class="site-header">
         <a class="brand" href="/" aria-label="RoomieMatch — головна">RoomieMatch<span aria-hidden="true">.</span></a>
-        <nav aria-label="Обліковий запис">
+        <nav aria-label="Основна навігація">
             <a href="/roommates.html">Пошук співмешканців</a>
             <a href="/housing.html">Пошук житла</a>
             <a href="/account.html">Особистий кабінет</a>
         </nav>
     </header>
-    <main class="page">
-        <section class="card hero" aria-labelledby="page-title">
-            <h1 id="page-title">Знайди свого співмешканця</h1>
+    <main class="page home-page">
+        <div class="card home-session">
+            <p id="home-status" role="status">Перевіряємо сесію…</p>
+            <p id="home-error" class="error" role="alert"></p>
+            <button id="home-retry" class="button button--outline" type="button" hidden>Спробувати ще раз</button>
+        </div>
+        <section id="home-guest" class="card hero" aria-labelledby="guest-title" hidden>
+            <h1 id="guest-title">Знайди свого співмешканця</h1>
             <p>RoomieMatch допоможе знайти людину, з якою буде комфортно жити разом.</p>
             <div class="actions">
                 <a class="button" href="/register.html">Створити обліковий запис</a>
                 <a class="button button--outline" href="/login.html">Увійти</a>
+            </div>
+        </section>
+        <section id="home-member" class="card home-member" aria-labelledby="home-greeting" hidden>
+            <h1 id="home-greeting">Вітаємо в RoomieMatch!</h1>
+            <div class="home-options">
+                <section>
+                    <h2>Знайти співмешканця</h2>
+                    <a class="button button--outline" href="/roommates.html">До пошуку співмешканців</a>
+                </section>
+                <section>
+                    <h2>Знайти житло</h2>
+                    <a class="button button--outline" href="/housing.html">До пошуку житла</a>
+                </section>
+            </div>
+            <div class="actions">
+                <a class="button" href="/listing-editor.html">Створити оголошення</a>
             </div>
         </section>
     </main>
