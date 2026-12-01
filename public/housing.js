@@ -94,6 +94,7 @@ function renderListingCard(listing, own, refresh) {
     }
     actions.append(link('Переглянути', '/listing.html?id=' + encodeURIComponent(listing.id)));
     card.append(actions);
+    if (!listing.is_owner) card.append(favoriteControl('listings', listing.id));
     return card;
 }
 
@@ -155,6 +156,7 @@ if (mode === 'detail') {
             ]) characteristics.append(node('dt', label), node('dd', value ?? 'Не зазначено'));
             details.append(gallery, characteristics);
             if (listing.description) details.append(node('h2', 'Опис'), node('p', listing.description, 'roommate-bio'));
+            if (!listing.is_owner) details.append(favoriteControl('listings', listing.id), requestForm('housing', listing.id));
             details.hidden = false;
         } catch (error) {
             showHousingError(housingError, error);

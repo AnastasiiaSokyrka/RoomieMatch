@@ -64,7 +64,7 @@ function renderCard(person) {
     card.append(photoFor(person), element('h2', person.display_name),
         element('p', person.age + ' р. · ' + person.city, 'muted'), element('p', budgetFor(person)));
     appendCompatibility(card, person.compatibility);
-    card.append(link);
+    card.append(link, favoriteControl('profiles', person.id));
     return card;
 }
 
@@ -94,6 +94,7 @@ function renderDetail(person) {
     details.append(detailsList(person.compatibility.criteria.map(({ label, score, weight }) => [
         label, percent.format(score) + '% · вага ' + weight + '%'
     ])));
+    details.append(favoriteControl('profiles', person.id), requestForm('roommate', person.id));
     details.hidden = false;
 }
 

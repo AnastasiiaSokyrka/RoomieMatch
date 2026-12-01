@@ -8,7 +8,7 @@ const storage = createPhotoStorage('listing-photos');
 const types = Object.values(photoTypes);
 const jsonPhotos = "jsonb_build_object('id', ph.id::text, 'sort_order', ph.sort_order, "
     + "'image_url', '/api/housing/' || l.id || '/photos/' || ph.id || '/' || ph.image_url)";
-const fields = "l.id, l.title, l.description, l.city, l.district, l.housing_type, l.room_type, "
+const fields = "l.id, (l.user_id = $1) AS is_owner, l.title, l.description, l.city, l.district, l.housing_type, l.room_type, "
     + "l.monthly_price, l.total_rooms, l.available_places, to_char(l.available_from, 'YYYY-MM-DD') AS available_from, "
     + "l.utilities_included, l.created_at, l.status, "
     + "COALESCE((SELECT jsonb_agg(" + jsonPhotos + " ORDER BY ph.sort_order) "
@@ -288,4 +288,11 @@ async function reorderPhotos(client, listingId, photos, ids) {
     );
 }
 
+async function visibleHousing(userId, ids, db = pool) {
+    const { rows } = await db.query('SELECT ' + fields + ' FROM housing_listings l WHERE l.id = ANY($2::bigint[]) '
+        + 'AND l.user_id <> $1 AND ' + activeVisible, [userId, ids]);
+    return rows;
+}
+
 module.exports = createHousingRouter;
+module.exports.visibleHousing = visibleHousing;

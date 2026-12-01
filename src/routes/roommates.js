@@ -61,7 +61,7 @@ function publicProfile(candidate, compatibility) {
     };
 }
 
-async function findRoommates(userId, filters = {}, id = null) {
+async function findRoommates(userId, filters = {}, id = null, db = pool) {
     const values = [userId];
     const conditions = [
         'p.user_id <> $1',
@@ -75,14 +75,15 @@ async function findRoommates(userId, filters = {}, id = null) {
         conditions.push(condition.replace('?', '$' + values.length));
     }
 
-    filter('p.user_id = ?', id);
+    if (Array.isArray(id)) filter('p.user_id = ANY(?::bigint[])', id);
+    else filter('p.user_id = ?', id);
     filter('LOWER(p.city) = LOWER(?)', filters.city);
     filter('p.gender = ?', filters.gender);
     filter('p.budget_max >= ?', filters.minBudget);
     filter('p.budget_min <= ?', filters.maxBudget);
 
     // Один знімок БД для поточного профілю, кандидатів, анкет і блокувань.
-    const { rows } = await pool.query(
+    const { rows } = await db.query(
         'SELECT p.*, ' + questionnaireFields
         + ' FROM (SELECT ' + profileFields + ' FROM profiles) AS p ' + questionnaireJoins()
         + ' WHERE p.user_id = $1 OR (' + conditions.join(' AND ') + ') ORDER BY p.user_id',
@@ -154,3 +155,5 @@ function createRoommatesRouter() {
 }
 
 module.exports = createRoommatesRouter;
+module.exports.findRoommates = findRoommates;
+module.exports.publicProfile = publicProfile;

@@ -276,3 +276,15 @@ dd { margin: var(--space-xs) 0 0; font-weight: 650; overflow-wrap: anywhere; }
     background: var(--accent-light);
 }
 .home-options h2 { margin: 0 0 var(--space-sm); font-size: 1.2rem; }
+
+.interaction-control { margin-top: var(--space-sm); }
+.interaction-card {
+    margin-block: var(--space-sm);
+    padding: var(--space-md);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow-wrap: anywhere;
+}
+.interaction-card h3 { margin-block: 0 var(--space-xs); }
+.interaction-photo { width: 6rem; height: 4.5rem; object-fit: cover; border-radius: var(--radius-sm); }
+.favorite-heart[aria-pressed="true"] { background: var(--accent-light); }
