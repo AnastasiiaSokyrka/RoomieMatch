@@ -86,8 +86,8 @@ form { gap: var(--space-md); }
 label { font-weight: 650; }
 small, .card-footer, dt, #account-status { color: var(--muted); }
 
-input, button { font: inherit; }
-.field input {
+input, button, select, textarea { font: inherit; }
+.field input, .field select, .field textarea {
     width: 100%;
     min-width: 0;
     min-height: 3rem;
@@ -144,4 +144,84 @@ dd { margin: var(--space-xs) 0 0; font-weight: 650; overflow-wrap: anywhere; }
 
 @media (max-width: 28rem) {
     .actions .button { width: 100%; }
+}
+
+.card--profile { width: min(100%, 46rem); }
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+}
+.field--wide { grid-column: 1 / -1; }
+.profile-summary { gap: var(--space-xs) var(--space-md); }
+.profile-summary dd { margin: 0; white-space: pre-wrap; }
+.profile-summary dt { overflow-wrap: anywhere; }
+.profile-photo {
+    width: 8rem;
+    height: 8rem;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    display: block;
+    margin-block: var(--space-md);
+}
+.profile-photo-editor, [data-profile-summary] {
+    margin-block: var(--space-lg);
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-sm);
+}
+#profile-load:empty, #photo-status:empty { margin: 0; }
+.muted { color: var(--muted); }
+#profile-form textarea { resize: vertical; }
+
+@media (max-width: 34rem) {
+    #profile-form .profile-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.questionnaire-field { align-content: start; }
+.questionnaire-progress ul { padding-inline-start: var(--space-lg); }
+.questionnaire-progress li { margin-block: var(--space-xs); }
+[data-completion] { color: var(--muted); }
+#questionnaire-status:empty { margin: 0; }
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 34rem) {
+    .questionnaire-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.site-header nav a + a { margin-inline-start: var(--space-sm); }
+.roommate-results {
+    width: min(100%, 67rem);
+    margin-top: var(--space-lg);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-md);
+}
+.roommate-card { width: 100%; overflow-wrap: anywhere; }
+.roommate-card h2 { margin-bottom: 0; }
+.roommate-photo, .roommate-placeholder {
+    width: 6rem;
+    height: 6rem;
+    display: grid;
+    place-items: center;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-md);
+}
+.roommate-placeholder { background: var(--accent-light); color: var(--accent); font-size: 2rem; font-weight: 800; }
+.roommate-score { color: var(--accent-hover); font-weight: 750; }
+.roommate-bio { white-space: pre-wrap; overflow-wrap: anywhere; }
+#roommate-status:empty { margin: 0; }
+[data-roommates] h1 { overflow-wrap: anywhere; }
+
+@media (max-width: 34rem) {
+    .roommate-grid { grid-template-columns: minmax(0, 1fr); }
+    .site-header nav a { display: block; margin-inline: 0; }
 }

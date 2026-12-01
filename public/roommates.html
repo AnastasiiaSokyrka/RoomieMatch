@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Пошук співмешканців — RoomieMatch</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+    <script src="/roommates.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="RoomieMatch — головна">RoomieMatch<span aria-hidden="true">.</span></a>
+        <nav aria-label="Навігація">
+            <a href="/account.html">Особистий кабінет</a>
+        </nav>
+    </header>
+    <main class="page" data-roommates="search">
+        <section class="card card--profile" aria-labelledby="page-title">
+            <h1 id="page-title">Пошук співмешканців</h1>
+            <form id="roommate-filters" role="search" aria-label="Фільтри співмешканців">
+                <div class="profile-grid roommate-grid">
+                    <div class="field"><label for="city">Місто</label><input id="city" name="city" maxlength="100" autocomplete="address-level2"></div>
+                    <div class="field">
+                        <label for="gender">Стать</label>
+                        <select id="gender" name="gender">
+                            <option value="">Будь-яка</option>
+                            <option value="female">Жіноча</option>
+                            <option value="male">Чоловіча</option>
+                            <option value="not_specified">Не зазначена</option>
+                        </select>
+                    </div>
+                    <div class="field"><label for="minAge">Мінімальний вік</label><input id="minAge" name="minAge" type="number" min="0" max="9999" step="1"></div>
+                    <div class="field"><label for="maxAge">Максимальний вік</label><input id="maxAge" name="maxAge" type="number" min="0" max="9999" step="1"></div>
+                    <div class="field"><label for="minBudget">Мінімальний бюджет, грн/міс.</label><input id="minBudget" name="minBudget" type="number" min="0" max="99999999.99" step="0.01"></div>
+                    <div class="field"><label for="maxBudget">Максимальний бюджет, грн/міс.</label><input id="maxBudget" name="maxBudget" type="number" min="0" max="99999999.99" step="0.01"></div>
+                </div>
+                <button class="button" type="submit">Знайти співмешканців</button>
+            </form>
+            <p id="roommate-status" role="status">Завантажуємо рекомендації…</p>
+            <p id="roommate-error" class="error" role="alert"></p>
+            <a id="roommate-account" href="/account.html" hidden>Заповнити профіль та анкети</a>
+        </section>
+        <div id="roommate-results" class="roommate-results"></div>
+    </main>
+</body>
+</html>

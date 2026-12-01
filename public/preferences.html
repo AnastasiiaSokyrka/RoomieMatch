@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Побажання щодо співмешканця — RoomieMatch</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+    <script src="/questionnaire.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="RoomieMatch — головна">RoomieMatch<span aria-hidden="true">.</span></a>
+        <nav aria-label="Обліковий запис">
+            <a href="/account.html">Особистий кабінет</a>
+        </nav>
+    </header>
+    <main class="page">
+        <section class="card card--profile" data-questionnaire="preferences" aria-labelledby="page-title">
+            <h1 id="page-title">Побажання щодо співмешканця</h1>
+            <p>Можна зберегти частину відповідей. Якщо кандидат не відповідає обов’язковій вимозі, він не потрапить до рекомендацій.</p>
+            <p id="questionnaire-status" role="status">Завантажуємо відповіді…</p>
+            <form id="questionnaire-form" method="post" hidden>
+                <div class="profile-grid questionnaire-grid">
+                    <div class="field questionnaire-field">
+                        <label for="smoking_preference">Ставлення до куріння</label>
+                        <select id="smoking_preference" name="smoking_preference">
+                            <option value="">Поки без відповіді</option>
+                            <option value="any">Не має значення</option>
+                            <option value="no_inside">Без куріння в приміщенні</option>
+                            <option value="non_smoker">Людина, яка не курить</option>
+                        </select>
+                        <label class="checkbox">
+                            <input type="checkbox" name="smoking_required" data-answer="smoking_preference" disabled>
+                            <span>Обов’язкова вимога <span class="sr-only">· Ставлення до куріння</span></span>
+                        </label>
+                    </div>
+                    <div class="field questionnaire-field">
+                        <label for="pets_preference">Домашні тварини</label>
+                        <select id="pets_preference" name="pets_preference">
+                            <option value="">Поки без відповіді</option>
+                            <option value="any">Не має значення</option>
+                            <option value="no_pets">Без домашніх тварин</option>
+                            <option value="has_pets">З домашніми тваринами</option>
+                        </select>
+                        <label class="checkbox">
+                            <input type="checkbox" name="pets_required" data-answer="pets_preference" disabled>
+                            <span>Обов’язкова вимога <span class="sr-only">· Домашні тварини</span></span>
+                        </label>
+                    </div>
+                    <div class="field questionnaire-field">
+                        <label for="cleaning_preference">Частота прибирання</label>
+                        <select id="cleaning_preference" name="cleaning_preference">
+                            <option value="">Поки без відповіді</option>
+                            <option value="any">Не має значення</option>
+                            <option value="weekly">Щонайменше раз на тиждень</option>
+                            <option value="several_weekly">Щонайменше кілька разів на тиждень</option>
+                            <option value="daily">Щодня</option>
+                        </select>
+                        <label class="checkbox">
+                            <input type="checkbox" name="cleaning_required" data-answer="cleaning_preference" disabled>
+                            <span>Обов’язкова вимога <span class="sr-only">· Частота прибирання</span></span>
+                        </label>
+                    </div>
+                    <div class="field questionnaire-field">
+                        <label for="guests_preference">Гості</label>
+                        <select id="guests_preference" name="guests_preference">
+                            <option value="">Поки без відповіді</option>
+                            <option value="any">Не має значення</option>
+                            <option value="rarely">Рідко</option>
+                            <option value="sometimes">Не частіше, ніж іноді</option>
+                        </select>
+                        <label class="checkbox">
+                            <input type="checkbox" name="guests_required" data-answer="guests_preference" disabled>
+                            <span>Обов’язкова вимога <span class="sr-only">· Гості</span></span>
+                        </label>
+                    </div>
+                    <div class="field questionnaire-field">
+                        <label for="overnight_preference">Гості з ночівлею</label>
+                        <select id="overnight_preference" name="overnight_preference">
+                            <option value="">Поки без відповіді</option>
+                            <option value="any">Не має значення</option>
+                            <option value="never">Ніколи</option>
+                            <option value="sometimes">Не частіше, ніж іноді</option>
+                        </select>
+                        <label class="checkbox">
+                            <input type="checkbox" name="overnight_required" data-answer="overnight_preference" disabled>
+                            <span>Обов’язкова вимога <span class="sr-only">· Гості з ночівлею</span></span>
+                        </label>
+                    </div>
+                    <div class="field questionnaire-field">
+                        <label for="sleep_preference">Режим сну</label>
+                        <select id="sleep_preference" name="sleep_preference">
+                            <option value="">Поки без відповіді</option>
+                            <option value="any">Не має значення</option>
+                            <option value="early">Ранній</option>
+                            <option value="late">Пізній</option>
+                            <option value="variable">Змінний</option>
+                        </select>
+                        <label class="checkbox">
+                            <input type="checkbox" name="sleep_required" data-answer="sleep_preference" disabled>
+                            <span>Обов’язкова вимога <span class="sr-only">· Режим сну</span></span>
+                        </label>
+                    </div>
+                </div>
+                <p id="questionnaire-save-error" class="error" role="alert"></p>
+                <div class="actions">
+                    <button class="button" type="submit">Зберегти відповіді</button>
+                    <a class="button button--outline" href="/account.html">До кабінету</a>
+                </div>
+            </form>
+            <p id="questionnaire-load-error" class="error" role="alert"></p>
+            <button id="questionnaire-retry" class="button button--outline" type="button" hidden>Спробувати ще раз</button>
+        </section>
+    </main>
+</body>
+</html>

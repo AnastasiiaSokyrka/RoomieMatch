@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Редагування профілю — RoomieMatch</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+    <script src="/profile.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="RoomieMatch — головна">RoomieMatch<span aria-hidden="true">.</span></a>
+        <nav aria-label="Обліковий запис">
+            <a href="/account.html">Особистий кабінет</a>
+        </nav>
+    </header>
+    <main class="page">
+        <section class="card card--profile" data-profile-editor aria-labelledby="page-title">
+            <h1 id="page-title">Редагування профілю</h1>
+            <p id="profile-load" role="status">Завантажуємо профіль…</p>
+            <div id="profile-content" hidden>
+                <p>Заповни відомі тобі поля. Решту можна додати пізніше.</p>
+                <form id="profile-form" method="post">
+                    <div class="profile-grid">
+                    <div class="field">
+                        <label for="display_name">Ім’я</label>
+                        <input id="display_name" name="display_name" autocomplete="name" maxlength="100">
+                    </div>
+                    <div class="field">
+                        <label for="birth_date">Дата народження</label>
+                        <input id="birth_date" name="birth_date" type="date" min="0001-01-01">
+                    </div>
+                    <div class="field">
+                        <label for="city">Місто</label>
+                        <input id="city" name="city" autocomplete="address-level2" maxlength="100">
+                    </div>
+                    <div class="field">
+                        <label for="gender">Стать</label>
+                        <select id="gender" name="gender">
+                            <option value="not_specified">Не зазначено</option>
+                            <option value="female">Жіноча</option>
+                            <option value="male">Чоловіча</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="preferred_roommate_gender">Бажана стать співмешканця</label>
+                        <select id="preferred_roommate_gender" name="preferred_roommate_gender">
+                            <option value="any">Без обмежень</option>
+                            <option value="female">Жіноча</option>
+                            <option value="male">Чоловіча</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="occupation_status">Зайнятість</label>
+                        <select id="occupation_status" name="occupation_status">
+                            <option value="">Не зазначено</option>
+                            <option value="student">Навчаюся</option>
+                            <option value="employed">Працюю</option>
+                            <option value="student_employed">Навчаюся і працюю</option>
+                            <option value="unemployed">Не працюю</option>
+                            <option value="other">Інше</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="budget_min">Мінімальний бюджет, грн/міс.</label>
+                        <input id="budget_min" name="budget_min" type="number" min="0" max="99999999.99" step="0.01" inputmode="decimal">
+                    </div>
+                    <div class="field">
+                        <label for="budget_max">Максимальний бюджет, грн/міс.</label>
+                        <input id="budget_max" name="budget_max" type="number" min="0" max="99999999.99" step="0.01" inputmode="decimal">
+                    </div>
+                    <div class="field">
+                        <label for="preferred_housing_type">Бажаний тип житла</label>
+                        <select id="preferred_housing_type" name="preferred_housing_type">
+                            <option value="any">Без обмежень</option>
+                            <option value="apartment">Квартира</option>
+                            <option value="house">Будинок</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="preferred_room_type">Бажаний тип кімнати</label>
+                        <select id="preferred_room_type" name="preferred_room_type">
+                            <option value="any">Без обмежень</option>
+                            <option value="private">Окрема</option>
+                            <option value="shared">Спільна</option>
+                        </select>
+                    </div>
+                    <div class="field field--wide">
+                        <label for="bio">Про себе</label>
+                        <textarea id="bio" name="bio" rows="4" maxlength="2000"></textarea>
+                    </div>
+                    </div>
+                    <p id="profile-save-error" class="error" role="alert"></p>
+                    <button class="button" type="submit">Зберегти профіль</button>
+                </form>
+                <section class="profile-photo-editor" aria-labelledby="photo-title">
+                    <h2 id="photo-title">Фотографія</h2>
+                    <img id="profile-photo" class="profile-photo" alt="Фото твого профілю" hidden>
+                    <form id="photo-form" method="post">
+                        <div class="field">
+                            <label for="photo-file">Вибрати фото</label>
+                            <input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint" required>
+                            <small id="photo-hint">JPEG, PNG або WebP, до 5 МБ. Фото зберігається окремою кнопкою.</small>
+                        </div>
+                        <div class="actions">
+                            <button class="button" type="submit">Завантажити фото</button>
+                            <button id="delete-photo" class="button button--outline" type="button" hidden>Видалити фото</button>
+                        </div>
+                    </form>
+                    <p id="photo-status" class="muted" role="status"></p>
+                    <p id="photo-error" class="error" role="alert"></p>
+                </section>
+            </div>
+            <p id="profile-error" class="error" role="alert"></p>
+            <button id="profile-retry" class="button button--outline" type="button" hidden>Спробувати ще раз</button>
+        </section>
+    </main>
+</body>
+</html>

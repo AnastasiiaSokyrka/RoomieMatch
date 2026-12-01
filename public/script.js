@@ -1,16 +1,19 @@
 const form = document.querySelector('[data-auth]');
 const account = document.querySelector('[data-account]');
 
-async function authRequest(action, method = 'GET', data) {
+async function apiRequest(url, method = 'GET', data) {
     const options = { method, credentials: 'same-origin' };
-    if (data !== undefined) {
+    if (data instanceof Blob) {
+        options.headers = { 'Content-Type': data.type };
+        options.body = data;
+    } else if (data !== undefined) {
         options.headers = { 'Content-Type': 'application/json' };
         options.body = JSON.stringify(data);
     }
 
     let response;
     try {
-        response = await fetch('/api/auth/' + action, options);
+        response = await fetch(url, options);
     } catch {
         throw new Error('Не вдалося з’єднатися із сервером. Перевір підключення та спробуй ще раз.');
     }
@@ -18,13 +21,18 @@ async function authRequest(action, method = 'GET', data) {
     if (response.status === 204) return null;
 
     const payload = await response.json().catch(() => null);
-    if (!response.ok || !payload?.user) {
+    if (!response.ok || !payload) {
         const error = new Error(payload?.error || 'Сервер не зміг обробити запит. Спробуй ще раз.');
         error.status = response.status;
         throw error;
     }
 
-    return payload.user;
+    return payload;
+}
+
+async function authRequest(action, method = 'GET', data) {
+    const payload = await apiRequest('/api/auth/' + action, method, data);
+    return payload?.user;
 }
 
 function showFieldError(field, message, errorArea) {
@@ -111,6 +119,7 @@ if (account) {
     const retry = document.querySelector('#retry');
 
     async function checkSession() {
+        account.querySelector('[data-profile-summary]').hidden = true;
         details.hidden = true;
         email.textContent = '';
         logout.hidden = true;
@@ -123,6 +132,7 @@ if (account) {
             email.textContent = user.email;
             details.hidden = false;
             logout.hidden = false;
+            account.dispatchEvent(new Event('account-ready'));
         } catch (error) {
             if (error.status === 401) {
                 location.replace('/login.html');
@@ -143,6 +153,7 @@ if (account) {
 
         try {
             await authRequest('logout', 'POST');
+            account.querySelector('[data-profile-summary]').hidden = true;
             details.hidden = true;
             email.textContent = '';
             location.replace('/login.html');

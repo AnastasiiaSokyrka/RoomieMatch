@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Побутові звички — RoomieMatch</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+    <script src="/questionnaire.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="RoomieMatch — головна">RoomieMatch<span aria-hidden="true">.</span></a>
+        <nav aria-label="Обліковий запис">
+            <a href="/account.html">Особистий кабінет</a>
+        </nav>
+    </header>
+    <main class="page">
+        <section class="card card--profile" data-questionnaire="habits" aria-labelledby="page-title">
+            <h1 id="page-title">Побутові звички</h1>
+            <p>Розкажи про свої звички. Можна зберегти частину відповідей і повернутися пізніше.</p>
+            <p id="questionnaire-status" role="status">Завантажуємо відповіді…</p>
+            <form id="questionnaire-form" method="post" hidden>
+                <div class="profile-grid questionnaire-grid">
+                    <div class="field">
+                        <label for="smoking">Куріння</label>
+                        <select id="smoking" name="smoking">
+                            <option value="">Поки без відповіді</option>
+                            <option value="none">Не курю</option>
+                            <option value="outside">Курю лише надворі</option>
+                            <option value="inside">Курю в приміщенні</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="has_pets">Чи є в тебе домашні тварини?</label>
+                        <select id="has_pets" name="has_pets" data-type="boolean">
+                            <option value="">Поки без відповіді</option>
+                            <option value="false">Ні</option>
+                            <option value="true">Так</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="cleaning_frequency">Як часто ти прибираєш?</label>
+                        <select id="cleaning_frequency" name="cleaning_frequency">
+                            <option value="">Поки без відповіді</option>
+                            <option value="daily">Щодня</option>
+                            <option value="several_weekly">Кілька разів на тиждень</option>
+                            <option value="weekly">Раз на тиждень</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="guest_frequency">Як часто ти запрошуєш гостей?</label>
+                        <select id="guest_frequency" name="guest_frequency">
+                            <option value="">Поки без відповіді</option>
+                            <option value="rarely">Рідко</option>
+                            <option value="sometimes">Іноді</option>
+                            <option value="often">Часто</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="overnight_guests">Як часто твої гості залишаються на ніч?</label>
+                        <select id="overnight_guests" name="overnight_guests">
+                            <option value="">Поки без відповіді</option>
+                            <option value="never">Ніколи</option>
+                            <option value="sometimes">Іноді</option>
+                            <option value="often">Часто</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="sleep_schedule">Який у тебе режим сну?</label>
+                        <select id="sleep_schedule" name="sleep_schedule">
+                            <option value="">Поки без відповіді</option>
+                            <option value="early">Ранній</option>
+                            <option value="late">Пізній</option>
+                            <option value="variable">Змінний</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="noise_frequency">Як часто вдома буває шумно через твої заняття?</label>
+                        <select id="noise_frequency" name="noise_frequency">
+                            <option value="">Поки без відповіді</option>
+                            <option value="rarely">Рідко</option>
+                            <option value="sometimes">Іноді</option>
+                            <option value="often">Часто</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="personal_space">Наскільки для тебе важливий особистий простір?</label>
+                        <select id="personal_space" name="personal_space" data-type="number" aria-describedby="personal_space-hint">
+                            <option value="">Поки без відповіді</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                        <small id="personal_space-hint">1 — майже не важливий, 5 — дуже важливий.</small>
+                    </div>
+                    <div class="field">
+                        <label for="sociability">Наскільки ти комунікабельна людина?</label>
+                        <select id="sociability" name="sociability" data-type="number" aria-describedby="sociability-hint">
+                            <option value="">Поки без відповіді</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                        <small id="sociability-hint">1 — люблю усамітнення, 5 — люблю багато спілкуватися.</small>
+                    </div>
+                    <div class="field">
+                        <label for="expense_sharing">Як ти розподіляєш витрати на спільні побутові потреби?</label>
+                        <select id="expense_sharing" name="expense_sharing">
+                            <option value="">Поки без відповіді</option>
+                            <option value="equal_split">Ділимо порівну</option>
+                            <option value="per_purchase">Домовляємося щодо кожної покупки</option>
+                            <option value="separate">Кожен оплачує свої витрати</option>
+                        </select>
+                    </div>
+                </div>
+                <p id="questionnaire-save-error" class="error" role="alert"></p>
+                <div class="actions">
+                    <button class="button" type="submit">Зберегти відповіді</button>
+                    <a class="button button--outline" href="/account.html">До кабінету</a>
+                </div>
+            </form>
+            <p id="questionnaire-load-error" class="error" role="alert"></p>
+            <button id="questionnaire-retry" class="button button--outline" type="button" hidden>Спробувати ще раз</button>
+        </section>
+    </main>
+</body>
+</html>

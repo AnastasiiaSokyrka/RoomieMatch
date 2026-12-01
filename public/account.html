@@ -6,22 +6,39 @@
     <title>Особистий кабінет — RoomieMatch</title>
     <link rel="stylesheet" href="/style.css">
     <script src="/script.js" defer></script>
+    <script src="/profile.js" defer></script>
 </head>
 <body>
     <header class="site-header">
         <a class="brand" href="/" aria-label="RoomieMatch — головна">RoomieMatch<span aria-hidden="true">.</span></a>
         <nav aria-label="Обліковий запис">
             <a href="/">Головна</a>
+            <a href="/roommates.html">Пошук співмешканців</a>
         </nav>
     </header>
     <main class="page">
-        <section class="card" data-account aria-labelledby="page-title">
+        <section class="card card--profile" data-account aria-labelledby="page-title">
             <h1 id="page-title">Особистий кабінет</h1>
             <p id="account-status" role="status">Перевіряємо сесію…</p>
             <dl id="account-details" hidden>
                 <dt>Електронна пошта</dt>
                 <dd id="account-email"></dd>
             </dl>
+            <section data-profile-summary aria-labelledby="profile-heading" hidden>
+                <h2 id="profile-heading">Мій профіль</h2>
+                <img class="profile-photo" alt="Фото твого профілю" hidden>
+                <p id="profile-summary-status" role="status"></p>
+                <dl class="profile-grid profile-summary"></dl>
+                <section class="questionnaire-progress" aria-labelledby="completion-heading">
+                    <h3 id="completion-heading">Готовність до пошуку співмешканців</h3>
+                    <p id="completion-status" class="muted" role="status"></p>
+                    <ul>
+                        <li><a href="/profile.html">Особисті дані</a> <span data-completion="personal"></span></li>
+                        <li><a href="/habits.html">Побутові звички</a> <span data-completion="habits"></span></li>
+                        <li><a href="/preferences.html">Побажання щодо співмешканця</a> <span data-completion="preferences"></span></li>
+                    </ul>
+                </section>
+            </section>
             <p id="account-error" class="error" role="alert"></p>
             <div class="actions">
                 <button id="logout" class="button" type="button" hidden>Вийти</button>

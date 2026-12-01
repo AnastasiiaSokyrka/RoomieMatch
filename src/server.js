@@ -4,6 +4,10 @@ const path = require('path');
 const session = require('express-session');
 const pool = require('./db.cjs');
 const createAuthRouter = require('./routes/auth');
+const createProfileRouter = require('./routes/profile');
+const createQuestionnaireRouter = require('./routes/questionnaires');
+
+const createRoommatesRouter = require('./routes/roommates');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -27,6 +31,11 @@ app.use('/api', session({
     cookie: { ...cookieOptions, maxAge: 2 * 60 * 60 * 1000 }
 }));
 app.use('/api/auth', createAuthRouter({ port: PORT, cookieName, cookieOptions }));
+app.use('/api/profile', createProfileRouter(PORT));
+app.use('/api/habits', createQuestionnaireRouter('habits', PORT));
+app.use('/api/preferences', createQuestionnaireRouter('preferences', PORT));
+
+app.use('/api/roommates', createRoommatesRouter());
 
 // Підключення файлів інтерфейсу
 app.use(express.static(path.join(__dirname, '..', 'public')));

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Профіль співмешканця — RoomieMatch</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+    <script src="/roommates.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="RoomieMatch — головна">RoomieMatch<span aria-hidden="true">.</span></a>
+        <nav aria-label="Навігація">
+            <a href="/roommates.html">До пошуку</a>
+        </nav>
+    </header>
+    <main class="page" data-roommates="detail">
+        <section class="card card--profile" aria-labelledby="page-title">
+            <h1 id="page-title">Профіль співмешканця</h1>
+            <p id="roommate-status" role="status">Завантажуємо профіль…</p>
+            <p id="roommate-error" class="error" role="alert"></p>
+            <a id="roommate-account" href="/account.html" hidden>Перевірити готовність анкет</a>
+            <div id="roommate-details" hidden></div>
+        </section>
+    </main>
+</body>
+</html>
