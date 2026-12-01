@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Мої оголошення — RoomieMatch</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+    <script src="/housing.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="RoomieMatch — головна">RoomieMatch<span aria-hidden="true">.</span></a>
+        <nav aria-label="Навігація">
+            <a href="/housing.html">Пошук житла</a>
+            <a href="/my-listings.html">Мої оголошення</a>
+            <a href="/account.html">Кабінет</a>
+        </nav>
+    </header>
+    <main class="page" data-housing="mine">
+        <section class="card card--profile" aria-labelledby="page-title">
+            <h1 id="page-title">Мої оголошення</h1>
+            <a class="button" href="/listing-editor.html">Створити оголошення</a>
+            <p id="housing-status" role="status">Завантажуємо…</p>
+            <p id="housing-error" class="error" role="alert"></p>
+        </section>
+        <div id="housing-results" class="roommate-results"></div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Пошук житла — RoomieMatch</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+    <script src="/housing.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="RoomieMatch — головна">RoomieMatch<span aria-hidden="true">.</span></a>
+        <nav aria-label="Навігація">
+            <a href="/housing.html">Пошук житла</a>
+            <a href="/my-listings.html">Мої оголошення</a>
+            <a href="/account.html">Кабінет</a>
+        </nav>
+    </header>
+    <main class="page" data-housing="search">
+        <section class="card card--profile" aria-labelledby="page-title">
+            <h1 id="page-title">Пошук житла</h1>
+            <form id="housing-search" role="search" aria-label="Фільтри житла">
+                <div class="profile-grid roommate-grid">
+                    <div class="field">
+                        <label for="city">Місто</label>
+                        <input id="city" name="city" maxlength="100">
+                    </div>
+                    <div class="field">
+                        <label for="district">Район</label>
+                        <input id="district" name="district" maxlength="100">
+                    </div>
+                    <div class="field">
+                        <label for="minPrice">Мінімальна ціна, грн</label>
+                        <input id="minPrice" name="minPrice" type="number" min="0" max="99999999.99" step="0.01" inputmode="decimal">
+                    </div>
+                    <div class="field">
+                        <label for="maxPrice">Максимальна ціна, грн</label>
+                        <input id="maxPrice" name="maxPrice" type="number" min="0" max="99999999.99" step="0.01" inputmode="decimal">
+                    </div>
+                    <div class="field">
+                        <label for="housing_type">Тип житла</label>
+                        <select id="housing_type" name="housing_type"><option value="">Будь-який</option><option value="apartment">Квартира</option><option value="house">Будинок</option></select>
+                    </div>
+                    <div class="field">
+                        <label for="room_type">Тип кімнати</label>
+                        <select id="room_type" name="room_type"><option value="">Будь-який</option><option value="private">Окрема</option><option value="shared">Спільна</option></select>
+                    </div>
+                </div>
+                <button class="button" type="submit">Знайти житло</button>
+            </form>
+            <p id="housing-status" role="status">Завантажуємо…</p>
+            <p id="housing-error" class="error" role="alert"></p>
+        </section>
+        <div id="housing-results" class="roommate-results"></div>
+    </main>
+</body>
+</html>

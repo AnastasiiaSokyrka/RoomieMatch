@@ -225,3 +225,28 @@ dd { margin: var(--space-xs) 0 0; font-weight: 650; overflow-wrap: anywhere; }
     .roommate-grid { grid-template-columns: minmax(0, 1fr); }
     .site-header nav a { display: block; margin-inline: 0; }
 }
+
+.housing-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-md);
+    margin-block: var(--space-md);
+}
+.housing-photo, .housing-photo-fallback {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+}
+.housing-photo-fallback {
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    background: var(--accent-light);
+}
+.housing-photo-tile .actions, .housing-actions { margin-top: var(--space-sm); }
+.housing-photo-tile .button { font-size: .875rem; }
+#housing-status:empty, #housing-edit-notice:empty { margin: 0; }
+#housing-form textarea { resize: vertical; }
+[data-housing] h1 { overflow-wrap: anywhere; }

@@ -3,7 +3,6 @@ const { randomUUID } = require('node:crypto');
 const path = require('node:path');
 const sharp = require('sharp');
 
-const photoDirectory = path.resolve(__dirname, '..', '..', 'uploads', 'profile-photos');
 const urlPrefix = '/api/profile/me/photo/';
 const photoTypes = { jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
 const photoName = /^[0-9a-f-]{36}\.webp$/;
@@ -26,34 +25,50 @@ async function preparePhoto(buffer, contentType) {
     }
 }
 
+function createPhotoStorage(directory) {
+    const root = path.resolve(__dirname, '..', '..', 'uploads', directory);
+
+    async function store(buffer) {
+        await mkdir(root, { recursive: true });
+        const name = randomUUID() + '.webp';
+        await writeFile(path.join(root, name), buffer, { flag: 'wx' });
+        return name;
+    }
+
+    async function remove(name) {
+        if (typeof name !== 'string' || !photoName.test(name)) return;
+        try {
+            await unlink(path.join(root, name));
+        } catch (error) {
+            if (error.code !== 'ENOENT') console.error('Помилка видалення фото:', error.code);
+        }
+    }
+
+    function send(name, res, next) {
+        const notFound = () => res.status(404).json({ error: 'Фото не знайдено.' });
+        if (!photoName.test(name)) return notFound();
+        res.set('X-Content-Type-Options', 'nosniff');
+        res.sendFile(name, { root }, error => {
+            if (!error) return;
+            if (error.status === 404 && !res.headersSent) return notFound();
+            next(error);
+        });
+    }
+
+    return { store, remove, send, root };
+}
+
+const profileStorage = createPhotoStorage('profile-photos');
+
 async function storePhoto(buffer) {
-    await mkdir(photoDirectory, { recursive: true });
-    const name = randomUUID() + '.webp';
-    await writeFile(path.join(photoDirectory, name), buffer, { flag: 'wx' });
-    return urlPrefix + name;
+    return urlPrefix + await profileStorage.store(buffer);
 }
 
 async function removePhoto(url) {
-    if (!url?.startsWith(urlPrefix)) return;
-    const name = url.slice(urlPrefix.length);
-    if (!photoName.test(name)) return;
-
-    try {
-        await unlink(path.join(photoDirectory, name));
-    } catch (error) {
-        if (error.code !== 'ENOENT') console.error('Помилка видалення фото:', error.code);
-    }
+    if (url?.startsWith(urlPrefix)) await profileStorage.remove(url.slice(urlPrefix.length));
 }
 
-function sendProfilePhoto(name, res, next) {
-    res.set('X-Content-Type-Options', 'nosniff');
-    res.sendFile(name, { root: photoDirectory }, error => {
-        if (!error) return;
-        if (error.status === 404 && !res.headersSent) {
-            return res.status(404).json({ error: 'Фото не знайдено.' });
-        }
-        next(error);
-    });
-}
-
-module.exports = { sendProfilePhoto, photoDirectory, urlPrefix, photoTypes, photoName, maxPhotoBytes, preparePhoto, storePhoto, removePhoto };
+module.exports = {
+    createPhotoStorage, sendProfilePhoto: profileStorage.send, photoDirectory: profileStorage.root,
+    urlPrefix, photoTypes, photoName, maxPhotoBytes, preparePhoto, storePhoto, removePhoto
+};

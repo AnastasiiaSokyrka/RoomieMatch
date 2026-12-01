@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Оголошення про житло — RoomieMatch</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+    <script src="/housing.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="RoomieMatch — головна">RoomieMatch<span aria-hidden="true">.</span></a>
+        <nav aria-label="Навігація">
+            <a href="/housing.html">Пошук житла</a>
+            <a href="/my-listings.html">Мої оголошення</a>
+            <a href="/account.html">Кабінет</a>
+        </nav>
+    </header>
+    <main class="page" data-housing="editor">
+        <section class="card card--profile" aria-labelledby="page-title">
+            <h1 id="page-title">Оголошення про житло</h1>
+            <div id="housing-editor" hidden>
+                <p>Заповни відомі поля й збережи чернетку. Для публікації потрібні всі поля та хоча б одне фото.</p>
+                <form id="housing-form" method="post">
+                    <div class="profile-grid roommate-grid">
+                    <div class="field">
+                        <label for="title">Назва</label>
+                        <input id="title" name="title" maxlength="150">
+                    </div>
+                    <div class="field">
+                        <label for="city">Місто</label>
+                        <input id="city" name="city" maxlength="100">
+                    </div>
+                    <div class="field">
+                        <label for="district">Район</label>
+                        <input id="district" name="district" maxlength="100">
+                    </div>
+                    <div class="field">
+                        <label for="housing_type">Тип житла</label>
+                        <select id="housing_type" name="housing_type"><option value="">Не зазначено</option><option value="apartment">Квартира</option><option value="house">Будинок</option></select>
+                    </div>
+                    <div class="field">
+                        <label for="room_type">Тип кімнати</label>
+                        <select id="room_type" name="room_type"><option value="">Не зазначено</option><option value="private">Окрема</option><option value="shared">Спільна</option></select>
+                    </div>
+                    <div class="field">
+                        <label for="monthly_price">Ціна за людину або місце, грн/міс.</label>
+                        <input id="monthly_price" name="monthly_price" type="number" min="0" max="99999999.99" step="0.01" inputmode="decimal">
+                    </div>
+                    <div class="field">
+                        <label for="total_rooms">Загальна кількість кімнат</label>
+                        <input id="total_rooms" name="total_rooms" type="number" min="1" max="32767" step="1" data-number>
+                    </div>
+                    <div class="field">
+                        <label for="available_places">Вільні місця</label>
+                        <input id="available_places" name="available_places" type="number" min="1" max="32767" step="1" data-number>
+                    </div>
+                    <div class="field">
+                        <label for="available_from">Доступно з</label>
+                        <input id="available_from" name="available_from" type="date" min="0001-01-01" max="9999-12-31">
+                    </div>
+                    <div class="field">
+                        <label for="utilities_included">Комунальні послуги включено?</label>
+                        <select id="utilities_included" name="utilities_included"><option value="">Не зазначено</option><option value="true">Так</option><option value="false">Ні</option></select>
+                    </div>
+                    <div class="field field--wide">
+                        <label for="description">Опис</label>
+                        <textarea id="description" name="description" rows="5" maxlength="3000"></textarea>
+                    </div>
+                    </div>
+                    <button class="button" type="submit">Зберегти чернетку</button>
+                </form>
+                <div id="listing-actions" class="actions housing-actions"></div>
+                <section id="housing-photos" class="profile-photo-editor" aria-labelledby="listing-photo-heading" hidden>
+                    <h2 id="listing-photo-heading">Фотографії</h2>
+                    <p>До 5 фото у форматі JPEG, PNG або WebP, до 5 МБ кожне. Перше фото з’явиться на картці.</p>
+                    <div id="housing-photo-list" class="housing-gallery"></div>
+                    <form id="housing-upload" method="post">
+                        <div class="field">
+                            <label for="housing-file">Додати фото</label>
+                            <input id="housing-file" type="file" accept="image/jpeg,image/png,image/webp" required>
+                        </div>
+                        <button class="button" type="submit">Завантажити фото</button>
+                    </form>
+                </section>
+                <p id="housing-edit-notice" role="status"></p>
+                <p id="housing-edit-error" class="error" role="alert"></p>
+            </div>
+            <p id="housing-status" role="status">Завантажуємо…</p>
+            <p id="housing-error" class="error" role="alert"></p>
+        </section>
+    </main>
+</body>
+</html>

@@ -8,6 +8,7 @@ const createProfileRouter = require('./routes/profile');
 const createQuestionnaireRouter = require('./routes/questionnaires');
 
 const createRoommatesRouter = require('./routes/roommates');
+const createHousingRouter = require('./routes/housing');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -36,6 +37,7 @@ app.use('/api/habits', createQuestionnaireRouter('habits', PORT));
 app.use('/api/preferences', createQuestionnaireRouter('preferences', PORT));
 
 app.use('/api/roommates', createRoommatesRouter());
+app.use('/api/housing', createHousingRouter(PORT));
 
 // Підключення файлів інтерфейсу
 app.use(express.static(path.join(__dirname, '..', 'public')));
