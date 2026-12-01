@@ -94,7 +94,8 @@ function renderDetail(person) {
     details.append(detailsList(person.compatibility.criteria.map(({ label, score, weight }) => [
         label, percent.format(score) + '% · вага ' + weight + '%'
     ])));
-    details.append(favoriteControl('profiles', person.id), requestForm('roommate', person.id));
+    details.append(favoriteControl('profiles', person.id), requestForm('roommate', person.id),
+        blockControl(person.id, false, () => location.replace('/roommates.html')));
     details.hidden = false;
 }
 

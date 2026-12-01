@@ -156,7 +156,10 @@ if (mode === 'detail') {
             ]) characteristics.append(node('dt', label), node('dd', value ?? 'Не зазначено'));
             details.append(gallery, characteristics);
             if (listing.description) details.append(node('h2', 'Опис'), node('p', listing.description, 'roommate-bio'));
-            if (!listing.is_owner) details.append(favoriteControl('listings', listing.id), requestForm('housing', listing.id));
+            if (!listing.is_owner) {
+                details.append(favoriteControl('listings', listing.id), requestForm('housing', listing.id),
+                    blockControl(listing.owner_id, false, () => location.replace('/housing.html')));
+            }
             details.hidden = false;
         } catch (error) {
             showHousingError(housingError, error);

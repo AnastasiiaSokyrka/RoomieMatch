@@ -288,3 +288,63 @@ dd { margin: var(--space-xs) 0 0; font-weight: 650; overflow-wrap: anywhere; }
 .interaction-card h3 { margin-block: 0 var(--space-xs); }
 .interaction-photo { width: 6rem; height: 4.5rem; object-fit: cover; border-radius: var(--radius-sm); }
 .favorite-heart[aria-pressed="true"] { background: var(--accent-light); }
+
+.messages-card { width: min(100%, 66rem); }
+.chat-layout { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 2fr); gap: var(--space-lg); }
+.chat-link {
+    display: flex;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-xs);
+    text-decoration: none;
+}
+.chat-link[aria-current="page"] { background: var(--accent-light); }
+.chat-list-text { min-width: 0; display: grid; overflow-wrap: anywhere; }
+.chat-preview { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.chat-avatar {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    background: var(--accent-light);
+    object-fit: cover;
+}
+.chat-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); }
+.chat-heading h2 { margin: 0; overflow-wrap: anywhere; }
+#chat-history {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    max-height: min(55vh, 32rem);
+    min-height: 10rem;
+    overflow: auto;
+    padding: var(--space-sm);
+    margin-block: var(--space-md);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+.chat-message {
+    flex: none;
+    align-self: flex-start;
+    max-width: 92%;
+    padding: var(--space-sm);
+    background: var(--background);
+    border-radius: var(--radius-sm);
+}
+.chat-message-own { align-self: flex-end; background: var(--accent-light); }
+.chat-message p { margin: 0; }
+.chat-message small { display: block; margin-top: var(--space-xs); }
+.chat-message .button { min-height: 2rem; padding: var(--space-xs); font-size: .85rem; }
+.chat-message .actions { margin-top: var(--space-xs); }
+#chat-compose textarea { resize: vertical; }
+#chat-status:empty { margin: 0; }
+
+@media (max-width: 42rem) {
+    .chat-layout { grid-template-columns: minmax(0, 1fr); }
+}

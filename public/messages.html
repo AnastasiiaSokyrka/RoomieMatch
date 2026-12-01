@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Повідомлення — RoomieMatch</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+    <script src="/interactions.js" defer></script>
+    <script src="/messages.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/">RoomieMatch<span aria-hidden="true">.</span></a>
+        <nav aria-label="Навігація">
+            <a href="/account.html">Особистий кабінет</a>
+            <a href="/requests.html">Запити</a>
+        </nav>
+    </header>
+    <main class="page">
+        <section class="card messages-card" aria-labelledby="messages-title">
+            <h1 id="messages-title">Повідомлення</h1>
+            <p id="chat-status" role="status">Завантажуємо…</p>
+            <p id="chat-error" class="error" role="alert"></p>
+            <div class="chat-layout">
+                <nav id="chat-list" aria-label="Чати"></nav>
+                <section id="active-chat" hidden aria-labelledby="chat-title">
+                    <header class="chat-heading">
+                        <h2 id="chat-title"></h2>
+                        <div id="chat-block-action"></div>
+                    </header>
+                    <p id="chat-restriction" class="muted" role="status" hidden>Через особисте блокування чат доступний лише для читання.</p>
+                    <div id="chat-history" tabindex="0" role="region" aria-label="Історія повідомлень"></div>
+                    <form id="chat-compose" method="post" hidden>
+                        <div class="field">
+                            <label id="chat-draft-label" for="chat-draft">Повідомлення</label>
+                            <textarea id="chat-draft" rows="3" required></textarea>
+                        </div>
+                        <div class="actions">
+                            <button id="chat-submit" class="button" type="submit">Надіслати</button>
+                            <button id="chat-cancel-edit" class="button button--outline" type="button" hidden>Скасувати редагування</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -47,9 +47,9 @@ function readValues(req, parse) {
     }
 }
 
-async function loadListing(userId, id, visibility) {
+async function loadListing(userId, id, visibility, includeOwner = false) {
     const { rows: [listing] } = await pool.query(
-        'SELECT ' + fields + ' FROM housing_listings l WHERE l.id = $2 AND ' + visibility, [userId, id]
+        'SELECT ' + fields + (includeOwner ? ', l.user_id AS owner_id' : '') + ' FROM housing_listings l WHERE l.id = $2 AND ' + visibility, [userId, id]
     );
     if (!listing) throw error404();
     return listing;
@@ -264,7 +264,7 @@ function createHousingRouter(port) {
     });
 
     router.get('/:id', async (req, res) => {
-        res.json({ listing: await loadListing(req.session.userId, req.params.id, listingVisible) });
+        res.json({ listing: await loadListing(req.session.userId, req.params.id, listingVisible, true) });
     });
 
     router.use((error, req, res, next) => {

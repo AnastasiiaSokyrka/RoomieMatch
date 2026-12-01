@@ -160,7 +160,11 @@ if (interactionsPage) {
         if (row.other_name) card.append(interactionNode('p', row.other_name));
         card.append(interactionNode('p', requestLabels[row.status] + ' · ' + dates.format(new Date(row.created_at)), 'muted'));
         if (row.message) card.append(interactionNode('p', row.message, 'roommate-bio'));
-        if (row.status === 'accepted') card.append(interactionNode('p', 'Спільний чат створено. Інтерфейс чату з’явиться згодом.'));
+        if (row.status === 'accepted' && row.conversation_id) {
+            const chat = interactionNode('a', 'Відкрити чат', 'button button--outline');
+            chat.href = '/messages.html?id=' + encodeURIComponent(row.conversation_id);
+            card.append(chat);
+        }
         if (row.status === 'pending') {
             const actions = interactionNode('div', undefined, 'actions');
             const options = row.outgoing ? [['cancelled', 'Скасувати']] : [['accepted', 'Прийняти'], ['rejected', 'Відхилити']];
@@ -213,3 +217,46 @@ if (interactionsPage) {
 }
 
 window.addEventListener('pageshow', () => favoriteCache.clear());
+
+function blockControl(id, blockedByMe, afterChange) {
+    const panel = interactionNode('div', undefined, 'interaction-control');
+    const error = interactionNode('p', '', 'error');
+    error.setAttribute('role', 'alert');
+    const label = blockedByMe ? 'Розблокувати' : 'Заблокувати користувача';
+    panel.append(interactionButton(label, async () => {
+        if (!blockedByMe && !window.confirm('Заблокувати користувача? Ви не бачитимете профілі й оголошення одне одного. Взаємні запити в очікуванні й записи в обраному буде прибрано, а чат залишиться лише для читання.')) return;
+        await apiRequest('/api/blocks/' + encodeURIComponent(id), blockedByMe ? 'DELETE' : 'PUT');
+        await afterChange();
+    }, error), error);
+    return panel;
+}
+
+const blocksSection = document.querySelector('#blocked-users');
+if (blocksSection) {
+    const list = blocksSection.querySelector('[data-block-list]');
+    const error = blocksSection.querySelector('[role="alert"]');
+
+    async function loadBlocks() {
+        blocksSection.hidden = false;
+        list.textContent = 'Завантажуємо…';
+        error.textContent = '';
+        try {
+            const { blocked } = await apiRequest('/api/blocks');
+            list.replaceChildren();
+            if (!blocked.length) list.textContent = 'Ти ще нікого не заблокував(-ла).';
+            for (const entry of blocked) {
+                const row = interactionNode('div', undefined, 'interaction-card');
+                row.append(interactionNode('p', 'Користувач №' + entry.id),
+                    interactionNode('p', 'Заблоковано: ' + new Intl.DateTimeFormat('uk-UA').format(new Date(entry.created_at)), 'muted'),
+                    blockControl(entry.id, true, loadBlocks));
+                list.append(row);
+            }
+        } catch (err) {
+            list.textContent = '';
+            showInteractionError(error, err);
+        }
+    }
+
+    document.querySelector('[data-account]').addEventListener('account-ready', loadBlocks);
+    window.addEventListener('pagehide', () => { blocksSection.hidden = true; });
+}

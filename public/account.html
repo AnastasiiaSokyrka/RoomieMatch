@@ -6,6 +6,7 @@
     <title>Особистий кабінет — RoomieMatch</title>
     <link rel="stylesheet" href="/style.css">
     <script src="/script.js" defer></script>
+    <script src="/interactions.js" defer></script>
     <script src="/profile.js" defer></script>
 </head>
 <body>
@@ -17,6 +18,7 @@
             <a href="/housing.html">Пошук житла</a>
             <a href="/favorites.html">Обране</a>
             <a href="/requests.html">Запити</a>
+            <a href="/messages.html">Повідомлення</a>
             <a href="/my-listings.html">Мої оголошення</a>
         </nav>
     </header>
@@ -42,6 +44,11 @@
                         <li><a href="/preferences.html">Побажання щодо співмешканця</a> <span data-completion="preferences"></span></li>
                     </ul>
                 </section>
+            </section>
+            <section id="blocked-users" class="profile-photo-editor" aria-labelledby="blocked-title" hidden>
+                <h2 id="blocked-title">Заблоковані користувачі</h2>
+                <div data-block-list></div>
+                <p class="error" role="alert"></p>
             </section>
             <p id="account-error" class="error" role="alert"></p>
             <div class="actions">

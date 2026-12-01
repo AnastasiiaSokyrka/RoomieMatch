@@ -11,6 +11,8 @@ const createRoommatesRouter = require('./routes/roommates');
 const createHousingRouter = require('./routes/housing');
 const createFavoritesRouter = require('./routes/favorites');
 const createRequestsRouter = require('./routes/requests');
+const createChatsRouter = require('./routes/chats');
+const createBlocksRouter = require('./routes/blocks');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -42,6 +44,8 @@ app.use('/api/roommates', createRoommatesRouter());
 app.use('/api/housing', createHousingRouter(PORT));
 app.use('/api/favorites', createFavoritesRouter(PORT));
 app.use('/api/requests', createRequestsRouter(PORT));
+app.use('/api/chats', createChatsRouter(PORT));
+app.use('/api/blocks', createBlocksRouter(PORT));
 
 // Підключення файлів інтерфейсу
 app.use(express.static(path.join(__dirname, '..', 'public')));

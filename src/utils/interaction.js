@@ -1,5 +1,3 @@
-const pool = require('../db.cjs');
-
 class InteractionError extends Error {
     constructor(status, message) {
         super(message);
@@ -24,7 +22,7 @@ function jsonBody(req) {
 }
 
 async function transaction(work) {
-    const db = await pool.connect();
+    const db = await require('../db.cjs').connect();
     try {
         await db.query('BEGIN');
         const result = await work(db);
